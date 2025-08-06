@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service [PAGE_NUMBER] | SriJi Astrology</title>
+    <meta name="description" content="Professional Hindu astrology services by Nepali astrologer Shridhar Gaire">
+    <style>
+        :root {
+            --primary: #ffcc00;
+            --secondary: #210d91;
+            --accent: #084b02;
+            --text: #333333;
+            --bg: #f9f9f9;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Arial', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-family: 'Sanskrit Text', serif;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+        
+        /* Navigation */
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 204, 0, 0.2);
+            color: var(--secondary);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--secondary);
+            font-family: 'Sanskrit Text', serif;
+            font-size: 2.2rem;
+        }
+        
+        .service-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .service-description {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .benefits-list {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 10px;
+        }
+        
+        /* Page Navigation */
+        .page-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px 0;
+        }
+        
+        .page-btn {
+            padding: 10px 20px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .page-btn:hover {
+            background-color: #0a6b03;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-btn.active {
+            background-color: var(--primary);
+            color: #000;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .page-nav {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sanskrit+Text&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+                       <div class="logo">
+  <img src="https://cdn-icons-png.flaticon.com/512/243/243573.png" alt="श्रीजी ज्योतिष Logo" width="40" height="40">
+  <div class="logo-text">श्रीजी ज्योतिष</div>
+    </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about-sriji.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h1 class="page-title">Service [PAGE_NUMBER] - [SERVICE_NAME]</h1>
+        
+        <div class="service-content">
+            <img src="https://via.placeholder.com/1200x300" alt="[SERVICE_NAME]" class="service-image">
+            
+            <p class="service-description">
+                [SERVICE_DESCRIPTION]
+            </p>
+            
+            <h2>Benefits of This Service</h2>
+            <ul class="benefits-list">
+                <li>Benefit 1</li>
+                <li>Benefit 2</li>
+                <li>Benefit 3</li>
+                <li>Benefit 4</li>
+            </ul>
+            
+            <h2>How It Works</h2>
+            <p>
+                [EXPLANATION_OF_SERVICE_PROCESS]
+                Service Number5
+            </p>
+            
+            <h2>Testimonials</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"This service changed my life! Highly recommend."</p>
+                    <p>- Happy Client</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Page Navigation -->
+        <div class="page-nav">
+            <a href="Service4.html" class="page-btn">←[Page 04]</a>
+            <a href="Service5.html" class="page-btn active">Page 05</a>
+            <a href="Service6.html" class="page-btn">[Page 06] →</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="/privacy.html" class="footer-link">Privacy Policy</a>
+                <a href="/terms.html" class="footer-link">Terms of Service</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 SriJi Astrology. All rights reserved.<br>
+                Hindu Astrology Services by Shridhar Gaire, Nepal
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

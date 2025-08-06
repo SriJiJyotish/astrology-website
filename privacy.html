@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Sri Ji Jyotish Sewa</title>
+    <meta name="description" content="Privacy policy for Sri Ji Jyotish astrology services in Nepal">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sanskrit+Text&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-light: #210d91;
+            --secondary-light: #ffcc00;
+            --text-light: #333333;
+            --bg-light: #f9f9f9;
+            --card-light: #ffffff;
+            
+            --primary-dark: #ffcc00;
+            --secondary-dark: #210d91;
+            --text-dark: #f0f0f0;
+            --bg-dark: #121212;
+            --card-dark: #1e1e1e;
+            
+            --primary: var(--primary-light);
+            --secondary: var(--secondary-light);
+            --text: var(--text-light);
+            --bg: var(--bg-light);
+            --card: var(--card-light);
+            
+            --font-sanskrit: 'Sanskrit Text', serif;
+            --font-main: 'Poppins', sans-serif;
+            --font-heading: 'Merriweather', serif;
+            
+            --transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] {
+            --primary: var(--primary-dark);
+            --secondary: var(--secondary-dark);
+            --text: var(--text-dark);
+            --bg: var(--bg-dark);
+            --card: var(--card-dark);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-family: var(--font-sanskrit);
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+        
+        /* Language Selector */
+        .lang-selector {
+            margin: 1rem 0;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-btn {
+            padding: 5px 10px;
+            background-color: var(--secondary);
+            color: var(--text);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .lang-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+        
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 10px auto;
+        }
+        
+        .content-card {
+            background-color: var(--card);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            border-bottom: 1px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+        
+        p, li {
+            margin-bottom: 1rem;
+        }
+        
+        ul {
+            padding-left: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-link:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .content-card {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Sanskrit Text */
+        .sanskrit {
+            font-family: var(--font-sanskrit);
+            font-size: 1.1em;
+        }
+        
+        /* Nepali Text */
+        .nepali {
+            font-family: var(--font-main);
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3776/3776970.png" alt="Sri Ji Jyotish Logo">
+                <div class="logo-text">श्रीजी ज्योतिष</div>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="lang-selector">
+            <button class="lang-btn active" data-lang="en">English</button>
+            <button class="lang-btn" data-lang="ne">नेपाली</button>
+            <button class="lang-btn" data-lang="sa">संस्कृतम्</button>
+        </div>
+        
+        <h1 class="page-title">Privacy Policy</h1>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Introduction</h2>
+                <p>At Sri Ji Jyotish Sewa, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your personal information when you use our astrology services.</p>
+                <p>By using our services, you agree to the collection and use of information in accordance with this policy.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>परिचय</h2>
+                <p>श्री जी ज्योतिष सेवामा, हामी तपाईंको गोपनीयता संरक्षण गर्न प्रतिबद्ध छौं। यो गोपनीयता नीतिले हामीले तपाईंको व्यक्तिगत जानकारी कसरी संकलन, प्रयोग, र सुरक्षा गर्छौं भन्ने बारेमा वर्णन गर्दछ जब तपाईंले हाम्रो ज्योतिष सेवा प्रयोग गर्नुहुन्छ।</p>
+                <p>हाम्रो सेवा प्रयोग गरेर, तपाईंले यो नीतिको अनुसार जानकारी संकलन र प्रयोगमा सहमति दिनुभएको हो।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">प्रस्तावना</h2>
+                <p class="sanskrit">श्रीजी ज्योतिषसेवायां, वयं भवतः गोपनीयतां रक्षितुं प्रतिबद्धाः स्मः। एषा गोपनीयतानीतिः वर्णयति यत् कथं वयं भवतः व्यक्तिगतसूचनां संगृह्णीमः उपयुज्महे रक्षामश्च यदा भवान् अस्माकं ज्योतिषसेवां उपयुङ्क्ते।</p>
+                <p class="sanskrit">अस्माकं सेवाः उपयुज्य, भवान् अस्याः नीतेः अनुसारं सूचनासंग्रहणोपयोगयोः स्वीकृतिं ददाति।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Information We Collect</h2>
+                <p>To provide accurate astrological services, we may collect:</p>
+                <ul>
+                    <li>Personal details (name, date of birth, time of birth, place of birth)</li>
+                    <li>Contact information (email, phone number, address)</li>
+                    <li>Payment details for service transactions</li>
+                    <li>Consultation notes and astrological charts</li>
+                </ul>
+                <p>We collect only the information necessary to provide our services effectively.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>हामीले संकलन गर्ने जानकारी</h2>
+                <p>सही ज्योतिष सेवा प्रदान गर्न, हामी यी जानकारीहरू संकलन गर्न सक्छौं:</p>
+                <ul>
+                    <li>व्यक्तिगत विवरण (नाम, जन्म मिति, जन्म समय, जन्म स्थान)</li>
+                    <li>सम्पर्क जानकारी (इमेल, फोन नम्बर, ठेगाना)</li>
+                    <li>सेवा लेनदेनका लागि भुक्तानी विवरण</li>
+                    <li>परामर्श नोटहरू र ज्योतिषीय चार्टहरू</li>
+                </ul>
+                <p>हामी हाम्रो सेवा प्रभावकारी रूपमा प्रदान गर्न आवश्यक मात्र जानकारी संकलन गर्दछौं।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">सूचना यां संगृह्णीमः</h2>
+                <p class="sanskrit">यथार्थज्योतिषसेवां प्रदातुं, वयं इमाः सूचनाः संगृह्णीमहे:</p>
+                <ul class="sanskrit">
+                    <li>व्यक्तिगतविवरणानि (नाम, जन्मतिथिः, जन्मसमयः, जन्मस्थानम्)</li>
+                    <li>सम्पर्कसूचना (ईमेल, दूरभाषाङ्कः, पतिः)</li>
+                    <li>सेवाव्यवहारार्थं भुक्तानीविवरणानि</li>
+                    <li>परामर्शटिप्पण्यः ज्योतिषीयचार्टाश्च</li>
+                </ul>
+                <p class="sanskrit">वयं केवलं ताः सूचनाः संगृह्णीमहे याः अस्माकं सेवां प्रभावीरूपेण प्रदातुं आवश्यकाः सन्ति।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>How We Use Your Information</h2>
+                <p>The information we collect is used to:</p>
+                <ul>
+                    <li>Prepare accurate astrological charts and predictions</li>
+                    <li>Provide personalized consultations and remedies</li>
+                    <li>Process payments for services</li>
+                    <li>Communicate with you about appointments and services</li>
+                    <li>Improve our services and customer experience</li>
+                </ul>
+                <p>We do not use your information for marketing purposes without your explicit consent.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>हामीले तपाईंको जानकारी कसरी प्रयोग गर्छौं</h2>
+                <p>हामीले संकलन गरेको जानकारी यसको लागि प्रयोग गरिन्छ:</p>
+                <ul>
+                    <li>सही ज्योतिषीय चार्ट र भविष्यवाणीहरू तयार गर्न</li>
+                    <li>व्यक्तिगत परामर्श र उपायहरू प्रदान गर्न</li>
+                    <li>सेवाका लागि भुक्तानी प्रक्रिया गर्न</li>
+                    <li>नियुक्ति र सेवाहरूको बारेमा तपाईंसँग सम्पर्क गर्न</li>
+                    <li>हाम्रो सेवा र ग्राहक अनुभव सुधार गर्न</li>
+                </ul>
+                <p>हामी तपाईंको स्पष्ट सहमति बिना तपाईंको जानकारी विपणन उद्देश्यका लागि प्रयोग गर्दैनौं।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">कथं भवतः सूचनां उपयुज्महे</h2>
+                <p class="sanskrit">याः सूचनाः संगृहीताः ताः उपयुज्यन्ते:</p>
+                <ul class="sanskrit">
+                    <li>यथार्थज्योतिषीयचार्टान् भविष्यवाणीश्च निर्मातुम्</li>
+                    <li>व्यक्तिगतपरामर्शान् उपायांश्च प्रदातुम्</li>
+                    <li>सेवानां भुक्तानीं प्रक्रियां कर्तुम्</li>
+                    <li>नियुक्तिसेवानां विषये भवता सह सम्पर्कं कर्तुम्</li>
+                    <li>अस्माकं सेवां ग्राहकानुभवं च उन्नेतुम्</li>
+                </ul>
+                <p class="sanskrit">वयं भवतः स्पष्टस्वीकृतिं विना भवतः सूचनां विपणनप्रयोजनार्थं न उपयुज्महे।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Data Security</h2>
+                <p>We implement appropriate security measures to protect your personal information:</p>
+                <ul>
+                    <li>Secure storage of physical and digital records</li>
+                    <li>Encryption of sensitive data during transmission</li>
+                    <li>Limited access to personal information only to authorized personnel</li>
+                    <li>Regular review of our data collection and storage practices</li>
+                </ul>
+                <p>While we strive to protect your information, no method of transmission over the internet is 100% secure.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>डाटा सुरक्षा</h2>
+                <p>हामी तपाईंको व्यक्तिगत जानकारी सुरक्षित गर्न उपयुक्त सुरक्षा उपायहरू लागू गर्दछौं:</p>
+                <ul>
+                    <li>भौतिक र डिजिटल रेकर्डहरूको सुरक्षित भण्डारण</li>
+                    <li>प्रसारणको समयमा संवेदनशील डाटाको इन्क्रिप्सन</li>
+                    <li>अधिकृत कर्मचारीहरूलाई मात्र व्यक्तिगत जानकारीमा सीमित पहुँच</li>
+                    <li>हाम्रो डाटा संकलन र भण्डारण अभ्यासको नियमित समीक्षा</li>
+                </ul>
+                <p>हामी तपाईंको जानकारी सुरक्षित गर्न प्रयास गर्दछौं, तर इन्टरनेट मार्फत कुनै पनि प्रसारण विधि १००% सुरक्षित छैन।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">डाटासुरक्षा</h2>
+                <p class="sanskrit">वयं भवतः व्यक्तिगतसूचनां रक्षितुं योग्याः सुरक्षोपायाः कुर्मः:</p>
+                <ul class="sanskrit">
+                    <li>भौतिकडिजिटललेखानां सुरक्षितं संग्रहणम्</li>
+                    <li>प्रेषणसमये संवेदनशीलडाटस्य एन्क्रिप्शनम्</li>
+                    <li>अधिकृतकर्मचारिभ्यः एव व्यक्तिगतसूचनायाः सीमितः प्रवेशः</li>
+                    <li>अस्माकं डाटासंग्रहणसंग्रहणप्रथानां नियमितपुनरवलोकनम्</li>
+                </ul>
+                <p class="sanskrit">यद्यपि वयं भवतः सूचनां रक्षितुं प्रयतामहे, तथापि इण्टरनेटमाध्यमेन प्रेषणस्य कोऽपि प्रकारः १००% सुरक्षितः नास्ति।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Information Sharing</h2>
+                <p>We do not sell, trade, or otherwise transfer your personal information to outside parties except:</p>
+                <ul>
+                    <li>With your explicit consent for specific purposes</li>
+                    <li>When required by law or to comply with legal processes</li>
+                    <li>To trusted third parties who assist us in operating our services, as long as they agree to keep this information confidential</li>
+                </ul>
+                <p>We may share anonymized, aggregated data for research or statistical purposes.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>जानकारी साट्ने</h2>
+                <p>हामी तपाईंको व्यक्तिगत जानकारी बाहिरी पक्षहरूलाई बेच्दैनौं, व्यापार गर्दैनौं, वा अन्यथा स्थानान्तरण गर्दैनौं यदि:</p>
+                <ul>
+                    <li>तपाईंको स्पष्ट सहमतिको साथ विशिष्ट उद्देश्यका लागि</li>
+                    <li>जब कानूनले आवश्यक गर्दछ वा कानूनी प्रक्रिया पालन गर्न</li>
+                    <li>विश्वसनीय तेस्रो पक्षहरूलाई जसले हामीलाई हाम्रो सेवा सञ्चालनमा सहयोग गर्छ, जबसम्म उनीहरूले यो जानकारी गोप्य राख्न सहमत हुन्छन्</li>
+                </ul>
+                <p>हामीले अनामिकृत, समूहीकृत डाटा अनुसन्धान वा तथ्याङ्क उद्देश्यका लागि साट्न सक्छौं।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">सूचनासहभागिता</h2>
+                <p class="sanskrit">वयं भवतः व्यक्तिगतसूचनां बाह्यपक्षेभ्यः न विक्रयामः न व्यापारं कुर्मः नापरथा स्थानान्तरयामः यावत्:</p>
+                <ul class="sanskrit">
+                    <li>भवतः स्पष्टस्वीकृत्या विशिष्टप्रयोजनार्थम्</li>
+                    <li>यदा विधिना आवश्यकं भवति वा विधिप्रक्रियां पालयितुम्</li>
+                    <li>विश्वसनीयैः तृतीयपक्षैः ये अस्मान् सेवासञ्चालने सहायन्ते, यावत् ते एतां सूचनां गोपनीयां रक्षितुं सहमताः भवन्ति</li>
+                </ul>
+                <p class="sanskrit">वयं अनामीकृतसमाहितडाटं अनुसन्धानतथ्याङ्कप्रयोजनार्थं सहभजितुं शक्नुमः।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Your Rights</h2>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access the personal information we hold about you</li>
+                    <li>Request correction of inaccurate or incomplete information</li>
+                    <li>Request deletion of your personal data, subject to legal requirements</li>
+                    <li>Withdraw consent for data processing where applicable</li>
+                    <li>Lodge a complaint with relevant authorities if you believe your data rights have been violated</li>
+                </ul>
+                <p>To exercise these rights, please contact us using the information provided below.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>तपाईंको अधिकारहरू</h2>
+                <p>तपाईंसँग यी अधिकारहरू छन्:</p>
+                <ul>
+                    <li>हामीसँग रहेको तपाईंको व्यक्तिगत जानकारी पहुँच गर्न</li>
+                    <li>गलत वा अपूर्ण जानकारी सच्याउन अनुरोध गर्न</li>
+                    <li>कानूनी आवश्यकताको अधीनमा तपाईंको व्यक्तिगत डाटा मेटाउन अनुरोध गर्न</li>
+                    <li>लागू हुने जसो डाटा प्रशोधनको लागि सहमति फिर्ता लिन</li>
+                    <li>सम्बन्धित प्राधिकरणमा गुनासो दर्ज गर्न यदि तपाईंले आफ्नो डाटा अधिकार उल्लङ्घन भएको विश्वास गर्नुहुन्छ</li>
+                </ul>
+                <p>यी अधिकारहरू प्रयोग गर्न, कृपया तल दिइएको जानकारी प्रयोग गरेर हामीलाई सम्पर्क गर्नुहोस्।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">भवतः अधिकाराः</h2>
+                <p class="sanskrit">भवतः एते अधिकाराः सन्ति:</p>
+                <ul class="sanskrit">
+                    <li>यां व्यक्तिगतसूचनां अस्माभिः धारितां प्राप्तुम्</li>
+                    <li>अशुद्धापूर्णसूचनां संशोधयितुं याचितुम्</li>
+                    <li>विधिआवश्यकतानुसारं भवतः व्यक्तिगतडाटं विलोपयितुं याचितुम्</li>
+                    <li>यत्र लागु तत्र डाटाप्रक्रियायै स्वीकृतिं निवर्तयितुम्</li>
+                    <li>सम्बद्धप्राधिकारेभ्यः शिकायतं निवेदयितुं यदि भवान् मन्यते यत् भवतः डाटाधिकाराः उल्लङ्घिताः सन्ति</li>
+                </ul>
+                <p class="sanskrit">एतान् अधिकारान् प्रयोक्तुं, कृपया अधोदत्तां सूचनां उपयुज्य अस्मान् सम्पर्कयतु।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Changes to This Policy</h2>
+                <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page.</p>
+                <p>You are advised to review this Privacy Policy periodically for any changes.</p>
+                <p>Last updated: August 5, 2025</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>यो नीतिमा परिवर्तन</h2>
+                <p>हामी यो गोपनीयता नीतिलाई समय समयमा अद्यावधिक गर्न सक्छौं। हामी यस पृष्ठमा नयाँ नीति पोष्ट गरेर कुनै पनि परिवर्तनको बारेमा तपाईंलाई सूचित गर्नेछौं।</p>
+                <p>तपाईंलाई कुनै पनि परिवर्तनको लागि यो गोपनीयता नीतिलाई आवधिक रूपमा समीक्षा गर्न सल्लाह दिइन्छ।</p>
+                <p>अन्तिम अपडेट: २०८२ साउन २०</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">अस्याः नीतेः परिवर्तनानि</h2>
+                <p class="sanskrit">वयं एतां गोपनीयतानीतिं कदाचित् अद्यावधिकं कुर्मः। वयं अस्यां पृष्ठे नवीनां नीतिं प्रकाश्य कस्यापि परिवर्तनस्य विषये भवन्तं सूचयिष्यामः।</p>
+                <p class="sanskrit">भवन्तं परामर्श्यते यत् कस्यापि परिवर्तनस्य विषये एतां गोपनीयतानीतिं आवधिकरूपेण पुनरवलोकयेत्।</p>
+                <p class="sanskrit">अन्तिमं सजीकृतम्: श्रावणः ५, २०८२</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Contact Us</h2>
+                <p>If you have any questions about this Privacy Policy, please contact us:</p>
+                <p>Email: astrologer.sri23@gmail.com<br>
+                Phone: +977-9846820517<br>
+                Address: Gurumarg, Kathmandu, Nepal</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>हामीलाई सम्पर्क गर्नुहोस्</h2>
+                <p>यदि तपाईंसँग यस गोपनीयता नीतिको बारेमा कुनै प्रश्नहरू छन् भने, कृपया हामीलाई सम्पर्क गर्नुहोस्:</p>
+                <p>इमेल: astrologer.sri23@gmail.com<br>
+                फोन: +९७७-९८४६८२०५१७<br>
+                ठेगाना: गुरुमार्ग, काठमाडौं, नेपाल</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">अस्मान् सम्पर्कयतु</h2>
+                <p class="sanskrit">यदि भवतः एतस्याः गोपनीयतानीतेः विषये कोऽपि प्रश्नः अस्ति तर्हि, कृपया अस्मान् सम्पर्कयतु:</p>
+                <p class="sanskrit">ईमेलः astrologer.sri23@gmail.com<br>
+                दूरभाषः +९७७-९८४६८२०५१७<br>
+                पतिः गुरुमार्गः, काठमाण्डू, नेपाल</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="index.html" class="footer-link">Home</a>
+                <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                <a href="terms.html" class="footer-link">Terms of Service</a>
+                <a href="#contact" class="footer-link">Contact Us</a>
+            </div>
+            <div class="copyright">
+                © 2025 Sri Ji Jyotish Sewa. All rights reserved.<br>
+                Vedic Astrology Services by Sridhar Gaire, Kathmandu, Nepal
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            
+            // Update icon
+            themeToggle.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            
+            // Save preference
+            localStorage.setItem('theme', newTheme);
+        });
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        body.setAttribute('data-theme', savedTheme);
+        themeToggle.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        
+        // Language Toggle
+        const langButtons = document.querySelectorAll('.lang-btn');
+        
+        langButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Get selected language
+                const lang = button.getAttribute('data-lang');
+                
+                // Hide all language sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show sections for selected language
+                document.querySelectorAll(`.section[data-lang="${lang}"]`).forEach(section => {
+                    section.style.display = 'block';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Shridhar Gaire | Sri Ji Jyotish</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:wght@700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/moment@2.29.1/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/moment-timezone@0.5.34/builds/moment-timezone-with-data.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    :root {
+      --font-primary: 'Montserrat', sans-serif;
+      --font-heading: 'Playfair Display', serif;
+      --font-decorative: 'Cinzel', serif;
+      --text-color: #333;
+      --secondary-color: #ba68c8;
+      --accent-color: #8e44ad;
+      --dark-purple: #4a148c;
+      --light-purple: #e1bee7;
+      --gold: #FFD700;
+      --deep-space: #0f0526;
+      --violet-glow: rgba(138, 43, 226, 0.5);
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-primary);
+      background: linear-gradient(135deg, var(--deep-space) 0%, #2d0b52 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+      perspective: 1000px;
+    }
+    
+    .cosmic-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.15) 0%, transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(75, 0, 130, 0.15) 0%, transparent 30%),
+        linear-gradient(to bottom, transparent 0%, var(--deep-space) 90%);
+    }
+    
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+    
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--duration) infinite ease-in-out;
+      opacity: 0;
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .time-container {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    
+    .time-display {
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      padding: 0.8rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .time-display:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px var(--violet-glow);
+    }
+    
+    .time-display i {
+      margin-right: 10px;
+      color: var(--gold);
+    }
+    
+    .time-display span {
+      font-family: var(--font-heading);
+      font-weight: 600;
+    }
+    
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      font-weight: 900;
+      text-shadow: 0 0 15px var(--violet-glow);
+      animation: float 6s ease-in-out infinite;
+      background: linear-gradient(45deg, var(--gold), #e1bee7, var(--gold));
+      background-clip: text;
+       -webkit-background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      font-family: var(--font-decorative);
+      letter-spacing: 2px;
+    }
+    
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-15px) rotate(1deg); }
+    }
+    
+    .avatar-container {
+      position: relative;
+      margin: 3rem 0;
+      width: 250px;
+      height: 250px;
+      margin-left: auto;
+      margin-right: auto;
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease;
+    }
+    
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid var(--gold);
+      box-shadow: 0 0 30px var(--violet-glow);
+      position: relative;
+      z-index: 2;
+      background-size: cover;
+      background-position: center;
+      background-image: url('https://cdn.corenexis.com/view/?img=mm/ju24/3R3Kkc.jpg');
+    }
+    
+    .avatar-ring {
+      position: absolute;
+      width: 110%;
+      height: 110%;
+      border-radius: 50%;
+      border: 3px dashed rgba(255, 215, 0, 0.5);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(0deg);
+      animation: spin 15s linear infinite;
+      z-index: 1;
+    }
+    
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      border-radius: 50%;
+      border: 2px dotted rgba(138, 43, 226, 0.3);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      width: 130%;
+      height: 130%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    
+    .info {
+      max-width: 800px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      font-weight: 500;
+      font-family: var(--font-primary);
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.8;
+      letter-spacing: 1px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: all 0.5s ease;
+      border: 1px solid rgba(138, 43, 226, 0.2);
+    }
+    
+    .info:hover {
+      transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+      box-shadow: 0 30px 70px var(--violet-glow);
+    }
+    
+    .info::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      transform: rotate(30deg);
+      animation: shine 6s infinite;
+    }
+    
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(30deg); }
+      100% { transform: translateX(100%) rotate(30deg); }
+    }
+    
+    .info span {
+      display: block;
+      margin: 2rem 0;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      position: relative;
+      font-family: var(--font-heading);
+    }
+    
+    .info span::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 4rem 0;
+      perspective: 1000px;
+    }
+    
+    .feature {
+      background: rgba(138, 43, 226, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 280px;
+      transition: all 0.5s ease;
+      border: 1px solid rgba(138, 43, 226, 0.2);
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .feature::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.05), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+    
+    .feature:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .feature:hover {
+      transform: translateY(-15px) translateZ(20px) rotateY(10deg);
+      background: rgba(138, 43, 226, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(138, 43, 226, 0.4);
+    }
+    
+    .feature i {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+    
+    .feature:hover i {
+      transform: scale(1.2) rotate(15deg);
+    }
+    
+    .feature h3 {
+      margin: 1rem 0;
+      color: white;
+      font-weight: 700;
+      font-size: 1.5rem;
+      font-family: var(--font-heading);
+    }
+    
+    .feature p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin: 0;
+      line-height: 1.6;
+    }
+    
+    /* Enhanced Calculator Styles */
+    .calculator-container {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 3rem auto;
+      max-width: 500px;
+      border: 1px solid rgba(138, 43, 226, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      perspective: 1000px;
+      transform-style: preserve-3d;
+    }
+    
+    .calculator-container:hover {
+      box-shadow: 0 15px 40px var(--violet-glow);
+      transform: translateY(-5px) rotateX(2deg) rotateY(2deg);
+    }
+    
+    .calculator-title {
+      font-family: var(--font-heading);
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .calculator-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    
+    .calculator {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 10px;
+    }
+    
+    .calculator-display {
+      grid-column: span 4;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: right;
+      font-size: 1.8rem;
+      color: white;
+      margin-bottom: 10px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.3s ease;
+    }
+    
+    .calculator-display:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+    
+    .calculator-btn {
+      background: rgba(138, 43, 226, 0.2);
+      border: 1px solid rgba(138, 43, 226, 0.3);
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 1.2rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-primary);
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .calculator-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.3s;
+    }
+    
+    .calculator-btn:hover {
+      background: rgba(138, 43, 226, 0.4);
+      transform: translateY(-3px) translateZ(5px);
+    }
+    
+    .calculator-btn:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .calculator-btn:active {
+      transform: translateY(0) translateZ(0);
+    }
+    
+    .calculator-btn.operator {
+      background: rgba(255, 215, 0, 0.2);
+      border-color: rgba(255, 215, 0, 0.3);
+    }
+    
+    .calculator-btn.operator:hover {
+      background: rgba(255, 215, 0, 0.3);
+    }
+    
+    .calculator-btn.clear {
+      background: rgba(255, 69, 0, 0.2);
+      border-color: rgba(255, 69, 0, 0.3);
+    }
+    
+    .calculator-btn.clear:hover {
+      background: rgba(255, 69, 0, 0.3);
+    }
+    
+    .calculator-btn.equals {
+      background: rgba(0, 128, 0, 0.2);
+      border-color: rgba(0, 128, 0, 0.3);
+      grid-column: span 2;
+    }
+    
+    .calculator-btn.equals:hover {
+      background: rgba(0, 128, 0, 0.3);
+    }
+    
+    .calculator-history {
+      grid-column: span 4;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+      padding: 10px;
+      max-height: 100px;
+      overflow-y: auto;
+      margin-top: 10px;
+      text-align: right;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .calculator-history div {
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    footer {
+      margin-top: 3rem;
+      padding: 2rem 0;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      width: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(5px);
+      border-top: 1px solid rgba(138, 43, 226, 0.2);
+      position: relative;
+      z-index: 2;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .social-link {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: rgba(138, 43, 226, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(138, 43, 226, 0.3);
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .social-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.3s;
+    }
+    
+    .social-link:hover {
+      background: rgba(138, 43, 226, 0.4);
+      transform: translateY(-5px) translateZ(5px);
+      color: var(--gold);
+    }
+    
+    .social-link:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .btn {
+      padding: 1rem 2.5rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(45deg, var(--accent-color), var(--dark-purple));
+      color: white;
+      border: none;
+      margin: 1rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+      font-size: 1.1rem;
+      transform-style: preserve-3d;
+    }
+    
+    .btn i {
+      margin-right: 10px;
+    }
+    
+    .btn:hover {
+      transform: translateY(-5px) translateZ(5px);
+      box-shadow: 0 10px 30px var(--violet-glow);
+    }
+    
+    .btn:active {
+      transform: translateY(0) translateZ(0);
+    }
+    
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+    
+    .btn:hover::after {
+      transform: translateX(100%);
+    }
+    
+    .horoscope-symbols {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.2;
+    }
+    
+    .symbol {
+      position: absolute;
+      font-size: 2rem;
+      animation: float-symbol 20s infinite linear;
+      color: rgba(255, 255, 255, 0.5);
+      text-shadow: 0 0 5px var(--violet-glow);
+    }
+    
+    @keyframes float-symbol {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { transform: translate(200px, -150px) rotate(360deg); opacity: 0; }
+    }
+    
+    .experience-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(45deg, var(--gold), #ffab00);
+      color: var(--deep-space);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      z-index: 3;
+      animation: pulse-gold 2s infinite;
+      transform-style: preserve-3d;
+    }
+    
+    @keyframes pulse-gold {
+      0%, 100% { transform: scale(1) translateZ(0); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); }
+      50% { transform: scale(1.05) translateZ(5px); box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4); }
+    }
+    
+    /* 3D Planet Animation */
+    #planet-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+    
+    /* Astrological Chart */
+    .chart-container {
+      width: 300px;
+      height: 300px;
+      margin: 2rem auto;
+      position: relative;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 30px var(--violet-glow);
+      animation: rotate-chart 60s linear infinite;
+    }
+    
+    @keyframes rotate-chart {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .chart-line {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.2);
+      transform-origin: left center;
+    }
+    
+    .chart-sign {
+      position: absolute;
+      font-size: 1.2rem;
+      color: var(--gold);
+      transform: translate(-50%, -50%);
+    }
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .info {
+        padding: 2rem 1.5rem;
+        font-size: 1.1rem;
+      }
+      
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .feature {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .avatar-container {
+        width: 200px;
+        height: 200px;
+      }
+      
+      .calculator-container {
+        padding: 1.5rem;
+      }
+      
+      .calculator-btn {
+        padding: 12px;
+        font-size: 1rem;
+      }
+      
+      .experience-badge {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 1rem auto;
+        display: inline-block;
+      }
+    }
+    /* Hindu Astrology Symbols in Ring */
+.hindu-symbols {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  animation: rotate-symbols 20s linear infinite;
+}
+
+.symbol-om, .symbol-swastik {
+  position: absolute;
+  font-size: 2rem;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  font-weight: bold;
+}
+
+.symbol-om {
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.symbol-swastik {
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@keyframes rotate-symbols {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+  </style>
+</head>
+<body>
+  <div class="cosmic-bg"></div>
+  <div class="stars" id="stars"></div>
+  <div class="horoscope-symbols" id="symbols"></div>
+  <div id="planet-container"></div>
+  
+  <div class="container">
+    <div class="time-container">
+      <div class="time-display" id="nepaliTime">
+        <i class="fas fa-clock"></i>
+        <span id="currentNepaliTime">Loading Nepali Time...</span>
+      </div>
+
+      <div class="time-display" id="tithiDisplay">
+        <i class="fas fa-moon"></i>
+        <span id="currentTithi">Calculating Tithi...</span>
+      </div>
+    </div>
+    <div class="avatar-container">
+  <div class="avatar-ring">
+    <!-- Hindu Astrology Symbols -->
+    <div class="hindu-symbols">
+      <div class="symbol-om">ॐ</div>
+      <div class="symbol-swastik">卐</div>
+      <div class="hindu-symbols">>
+</div>
+    </div>
+  </div>
+  <div class="avatar"></div>
+</div>
+    <div class="experience-badge">
+      <i class="fas fa-star"></i> 15+ Years Experience
+    </div>
+    
+    <h1>Shridhar Gaire</h1>
+    
+
+    
+    <div class="info" role="main">
+      <span>  फलित
+         Jyotish Acharya</span>
+      Vedic Astrologer & Palmist<br />
+      रेपुल संस्कृत विश्वविद्यालयमा अध्ययन गरियो।<br />
+      कुण्डली, राशिफल, र जीवन पूर्वानुमानमा विशेष विशेषज्ञता<br />
+      <br />
+      <br />
+      "The stars impel, they do not compel. Through Jyotish, we find the wisdom to navigate our destiny."
+    </div>
+    
+    <div class="features">
+      <div class="feature">
+        <i class="fas fa-star-and-crescent"></i>
+        <h3>वैदिक ज्योतिष शास्त्र</h3>
+        <p>तपाईंको सही जन्म समय र स्थानका आधारमा सटीक ग्रह गणनासहित प्रामाणिक प्राचीन नेपाली ज्योतिष प्रथाहरू।</p>
+      </div>
+      
+      <div class="feature">
+        <i class="fas fa-hand-sparkles"></i>
+        <h3>हातको रेखाशास्त्र</h3>
+        <p>हातको रेखाहरू मार्फत तपाईँको जीवन मार्ग, संभावित चुनौतीहरू र गोप्य प्रतिभाहरूको खोजी गर्नको लागि विस्तृत हस्तलेख अध्ययन।</p>
+      </div>
+      
+      <div class="feature">
+        <i class="fas fa-yin-yang"></i>
+        <h3>औषधिहरू</h3>
+        <p>व्यक्तिगत समाधानहरू जसमा मन्त्रहरू, यन्त्रहरू, रत्नहरू र ग्रहहरूको प्रभावलाई सामन्जस्य गर्नका लागि अनुष्ठानहरू समावेश छन्।</p>
+      </div>
+    </div>
+    
+    <!-- Astrological Chart -->
+    <div class="chart-container">
+      <!-- Chart lines will be added by JavaScript -->
+    </div>
+    
+    <!-- Enhanced Nepali Calculator -->
+
+    <a href="index.html" class="btn">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+  </div>
+    <div class="calculator-container">
+      <h3 class="calculator-title"><i class="fas fa-calculator"></i>  श्री जी क्याल्कुलेटर </h3>
+      <div class="calculator">
+        <div class="calculator-display" id="calcDisplay" contenteditable="true">0</div>
+        <button class="calculator-btn clear" onclick="clearDisplay()">C</button>
+        <button class="calculator-btn operator" onclick="appendToDisplay('/')">/</button>
+        <button class="calculator-btn operator" onclick="appendToDisplay('*')">×</button>
+        <button class="calculator-btn clear" onclick="appendToDisplay('.')">.</button>
+        <button class="calculator-btn" onclick="appendToDisplay('9')">9</button>
+        <button class="calculator-btn" onclick="appendToDisplay('8')">8</button>
+        <button class="calculator-btn" onclick="appendToDisplay('7')">7</button>
+        <button class="calculator-btn" onclick="appendToDisplay('6')">6</button>
+        <button class="calculator-btn" onclick="appendToDisplay('5')">5</button>
+        <button class="calculator-btn" onclick="appendToDisplay('4')">4</button>
+        <button class="calculator-btn" onclick="appendToDisplay('3')">3</button>
+        <button class="calculator-btn" onclick="appendToDisplay('2')">2</button>
+        <button class="calculator-btn operator" onclick="appendToDisplay('+')">+</button>
+        <button class="calculator-btn" onclick="appendToDisplay('1')">1</button>
+        <button class="calculator-btn" onclick="appendToDisplay('0')">0</button>
+        <button class="calculator-btn operator" onclick="appendToDisplay('-')">-</button>
+        <button class="calculator-btn equals" onclick="calculate()">=</button>
+        <button class="calculator-btn equals" onclick="calculate()">=</button>
+        <div class="calculator-history" id="calcHistory"></div>
+      </div>
+    </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="social-links">
+        <a href="https://www.facebook.com/share/16f11X3ijS/" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/astro__sri?igsh=d2Vtb2gxZHg4eGIw" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/message/BDFHXDKPLLYRL1" class="social-link"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://youtube.com/@sridhar_gaire?si=Ifj4qBLyOkeoX2tM" class="social-link"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@astrosri?_t=ZS-8xQKgNmPnMY&_r=1"  class="social-link"><i class="fab fa-tiktok"></i></a>
+      </div>
+      <p>Contact for personal consultations and guidance</p>
+      <p>&copy; 2025 Sri Ji Jyotish | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    // Create stars
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 200; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.width = `${Math.random() * 3 + 1}px`;
+      star.style.height = star.style.width;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+      star.style.animationDelay = `${Math.random() * 5}s`;
+      starsContainer.appendChild(star);
+    }
+    
+    // Create floating horoscope symbols
+    const symbolsContainer = document.getElementById('symbols');
+    const symbols = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓', '☉', '☽', '☿', '♀', '♂', '♃', '♄', '♅', '♆', '♇'];
+    for (let i = 0; i < 40; i++) {
+      const symbol = document.createElement('div');
+      symbol.classList.add('symbol');
+      symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      symbol.style.left = `${Math.random() * 100}%`;
+      symbol.style.top = `${Math.random() * 100}%`;
+      symbol.style.animationDuration = `${Math.random() * 15 + 15}s`;
+      symbol.style.animationDelay = `${Math.random() * 5}s`;
+      symbol.style.fontSize = `${Math.random() * 2 + 1.5}rem`;
+      symbolsContainer.appendChild(symbol);
+    }
+    
+    // Parallax effect
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      
+      document.querySelector('.avatar-container').style.transform = `rotateY(${x * 20}deg) rotateX(${-y * 20}deg)`;
+      document.querySelector('.info').style.transform = `translateY(${y * -10}px) rotateX(${y * 5}deg) rotateY(${x * 5}deg)`;
+      document.querySelector('.calculator-container').style.transform = `translateY(${y * -5}px) rotateX(${y * 2}deg) rotateY(${x * 2}deg)`;
+    });
+    
+    // Time Display
+    function updateTime() {
+      // Nepali Time
+      const nowNepal = moment().tz('Asia/Kathmandu');
+      const nepaliTime = nowNepal.format('h:mm:ss A');
+      const nepaliDate = nowNepal.format('dddd, MMMM D, YYYY');
+      document.getElementById('currentNepaliTime').innerHTML = 
+        `Nepal: <strong>${nepaliTime}</strong> | ${nepaliDate}`;
+   // Simple Tithi approximation (this would normally come from a Vedic calendar API)
+      const tithis = [
+        "Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami",
+        "Shashthi", "Saptami", "Ashtami", "Navami", "Dashami",
+        "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi", "Purnima/Amavasya"
+      ];
+      const moonPhase = (nowNepal.date() % 15);
+      const paksha = (nowNepal.date() <= 15) ? "Shukla Paksha" : "Krishna Paksha";
+      const tithi = tithis[moonPhase];
+      document.getElementById('currentTithi').innerHTML = 
+        `${tithi}, ${paksha}`;
+    }
+    
+    setInterval(updateTime, 1000);
+    updateTime();
+    
+    // Enhanced Calculator functionality
+    let currentDisplay = '0';
+    let calculationHistory = [];
+    const calcDisplay = document.getElementById('calcDisplay');
+    const calcHistory = document.getElementById('calcHistory');
+    
+    function updateDisplay() {
+      calcDisplay.textContent = currentDisplay;
+    }
+    
+    function appendToDisplay(value) {
+      if (currentDisplay === '0' && value !== '.') {
+        currentDisplay = value;
+      } else {
+        currentDisplay += value;
+      }
+      updateDisplay();
+    }
+    
+    function clearDisplay() {
+      currentDisplay = '0';
+      updateDisplay();
+    }
+    
+    function calculate() {
+      try {
+        const result = eval(currentDisplay);
+        calculationHistory.push(`${currentDisplay} = ${result}`);
+        if (calculationHistory.length > 5) calculationHistory.shift();
+        
+        updateHistory();
+        currentDisplay = result.toString();
+        updateDisplay();
+        
+        // Add visual feedback
+        calcDisplay.style.color = '#4CAF50';
+        setTimeout(() => {
+          calcDisplay.style.color = 'white';
+        }, 300);
+      } catch (error) {
+        currentDisplay = 'Error';
+        updateDisplay();
+        setTimeout(clearDisplay, 1500);
+        
+        // Add visual feedback for error
+        calcDisplay.style.color = '#f44336';
+        setTimeout(() => {
+          calcDisplay.style.color = 'white';
+        }, 300);
+      }
+    }
+    
+    function updateHistory() {
+      calcHistory.innerHTML = '';
+      calculationHistory.forEach(item => {
+        const historyItem = document.createElement('div');
+        historyItem.textContent = item;
+        calcHistory.appendChild(historyItem);
+      });
+    }
+    
+    // Allow keyboard input for calculator
+    calcDisplay.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        calculate();
+      } else if (!/[0-9+\-*/.=]|Backspace|Delete|Arrow/.test(e.key)) {
+        e.preventDefault();
+      }
+    });
+    
+    // Initialize calculator
+    updateDisplay();
+    
+
+    
+    // Create astrological chart
+    const chartContainer = document.querySelector('.chart-container');
+    for (let i = 0; i < 12; i++) {
+      const line = document.createElement('div');
+      line.classList.add('chart-line');
+      line.style.transform = `rotate(${i * 30}deg)`;
+      chartContainer.appendChild(line);
+      
+      const sign = document.createElement('div');
+      sign.classList.add('chart-sign');
+      sign.textContent = symbols[i];
+      sign.style.left = `${50 + 40 * Math.cos((i * 30 - 90) * Math.PI / 180)}%`;
+      sign.style.top = `${50 + 40 * Math.sin((i * 30 - 90) * Math.PI / 180)}%`;
+      chartContainer.appendChild(sign);
+    }
+    
+    // Create 3D planet with Three.js
+    function init3DPlanet() {
+      const container = document.getElementById('planet-container');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(width, height);
+      container.appendChild(renderer.domElement);
+      
+      // Create planet
+      const geometry = new THREE.SphereGeometry(1, 32, 32);
+      const texture = new THREE.TextureLoader().load('https://cdn.corenexis.com/view/?img=mm/ju24/3R3Kkc.jpg');
+      const material = new THREE.MeshPhongMaterial({ 
+        map: texture,
+        specular: 0x111111,
+        shininess: 30,
+        bumpScale: 0.05
+      });
+      const planet = new THREE.Mesh(geometry, material);
+      scene.add(planet);
+      
+      // Add glow effect
+      const glowGeometry = new THREE.SphereGeometry(1.1, 32, 32);
+      const glowMaterial = new THREE.MeshBasicMaterial({
+        color: 0x8e44ad,
+        transparent: true,
+        opacity: 0.3
+      });
+      const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+      scene.add(glow);
+      
+      // Add rings
+      const ringGeometry = new THREE.RingGeometry(1.3, 1.8, 32);
+      const ringMaterial = new THREE.MeshBasicMaterial({ 
+        color: 0xba68c8,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.4
+      });
+      const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+      ring.rotation.x = Math.PI / 2;
+      scene.add(ring);
+      
+      // Add stars
+      const starsGeometry = new THREE.BufferGeometry();
+      const starsMaterial = new THREE.PointsMaterial({
+        color: 0xffffff,
+        size: 0.1,
+        transparent: true
+      });
+      
+      const starsVertices = [];
+      for (let i = 0; i < 1000; i++) {
+        const x = (Math.random() - 0.5) * 2000;
+        const y = (Math.random() - 0.5) * 2000;
+        const z = (Math.random() - 0.5) * 2000;
+        starsVertices.push(x, y, z);
+      }
+      
+      starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starsVertices, 3));
+      const stars = new THREE.Points(starsGeometry, starsMaterial);
+      scene.add(stars);
+      
+      // Add light
+      const light = new THREE.PointLight(0xffffff, 1, 100);
+      light.position.set(5, 5, 5);
+      scene.add(light);
+      
+      const ambientLight = new THREE.AmbientLight(0x404040);
+      scene.add(ambientLight);
+      
+      camera.position.z = 5;
+      
+      // Animation
+      function animate() {
+        requestAnimationFrame(animate);
+        planet.rotation.y += 0.005;
+        glow.rotation.y += 0.005;
+        ring.rotation.z += 0.002;
+        renderer.render(scene, camera);
+      }
+      
+      // Handle window resize
+      window.addEventListener('resize', () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+      
+      animate();
+    }
+    
+    // Initialize 3D planet if Three.js is available
+    if (THREE) {
+      init3DPlanet();
+    }
+  </script>
+</body>
+</html>

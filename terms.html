@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | Sri Ji Jyotish Sewa</title>
+    <meta name="description" content="Terms and conditions for Sri Ji Jyotish astrology services in Nepal">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sanskrit+Text&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-light: #210d91;
+            --secondary-light: #ffcc00;
+            --text-light: #333333;
+            --bg-light: #f9f9f9;
+            --card-light: #ffffff;
+            
+            --primary-dark: #ffcc00;
+            --secondary-dark: #210d91;
+            --text-dark: #f0f0f0;
+            --bg-dark: #121212;
+            --card-dark: #1e1e1e;
+            
+            --primary: var(--primary-light);
+            --secondary: var(--secondary-light);
+            --text: var(--text-light);
+            --bg: var(--bg-light);
+            --card: var(--card-light);
+            
+            --font-sanskrit: 'Sanskrit Text', serif;
+            --font-main: 'Poppins', sans-serif;
+            --font-heading: 'Merriweather', serif;
+            
+            --transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] {
+            --primary: var(--primary-dark);
+            --secondary: var(--secondary-dark);
+            --text: var(--text-dark);
+            --bg: var(--bg-dark);
+            --card: var(--card-dark);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-family: var(--font-sanskrit);
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+        
+        /* Language Selector */
+        .lang-selector {
+            margin: 1rem 0;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-btn {
+            padding: 5px 10px;
+            background-color: var(--secondary);
+            color: var(--text);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .lang-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+        
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 10px auto;
+        }
+        
+        .content-card {
+            background-color: var(--card);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            border-bottom: 1px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+        
+        p, li {
+            margin-bottom: 1rem;
+        }
+        
+        ul {
+            padding-left: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-link:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .content-card {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Sanskrit Text */
+        .sanskrit {
+            font-family: var(--font-sanskrit);
+            font-size: 1.1em;
+        }
+        
+        /* Nepali Text */
+        .nepali {
+            font-family: var(--font-main);
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/3776/3776970.png" alt="Sri Ji Jyotish Logo">
+                <div class="logo-text">श्रीजी ज्योतिष</div>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="lang-selector">
+            <button class="lang-btn active" data-lang="en">English</button>
+            <button class="lang-btn" data-lang="ne">नेपाली</button>
+            <button class="lang-btn" data-lang="sa">संस्कृतम्</button>
+        </div>
+        
+        <h1 class="page-title" data-i18n="terms_title">Terms of Service</h1>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Introduction</h2>
+                <p>Welcome to Sri Ji Jyotish Sewa. These terms and conditions outline the rules and regulations for the use of our astrology services.</p>
+                <p>By accessing this service, we assume you accept these terms and conditions in full. Do not continue to use Sri Ji Jyotish Sewa's services if you do not accept all of the terms and conditions stated on this page.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>परिचय</h2>
+                <p>श्री जी ज्योतिष सेवामा स्वागत छ। यी नियम तथा शर्तहरूले हाम्रो ज्योतिष सेवाको प्रयोगका नियमहरू र नियमावलीहरू रूपरेखा गर्दछ।</p>
+                <p>यो सेवामा पहुँच गरेर, हामी मान्छौं कि तपाईंले यी नियम तथा शर्तहरू पूर्ण रूपमा स्वीकार गर्नुभयो। यदि तपाईंले यस पृष्ठमा उल्लिखित सबै नियम तथा शर्तहरू स्वीकार गर्नुहुन्न भने श्री जी ज्योतिष सेवाको सेवाहरू प्रयोग गर्न नजार्जनुहोस्।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">प्रस्तावना</h2>
+                <p class="sanskrit">श्रीजी ज्योतिषसेवायां स्वागतम्। एते नियमाः शर्ताः च ज्योतिषसेवायाः उपयोगस्य नियमान् नियमावलीं च रूपरेखां कुर्वन्ति।</p>
+                <p class="sanskrit">अस्याः सेवायाः प्रवेशेन, वयं मन्यामहे यत् भवान् एतान् नियमान् शर्ताः च पूर्णरूपेण स्वीकरोति। यदि भवान् अस्मिन् पृष्ठे उल्लिखितान् सर्वान् नियमान् शर्ताः च न स्वीकरोति तर्हि श्रीजी ज्योतिषसेवायाः सेवाः उपयोक्तुं न प्रवर्तयताम्।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Services Provided</h2>
+                <p>We offer Vedic astrology consultations including but not limited to:</p>
+                <ul>
+                    <li>Birth chart analysis (Janma Kundali)</li>
+                    <li>Marriage compatibility (Kundali Milan)</li>
+                    <li>Muhurta selection (Auspicious timing)</li>
+                    <li>Planetary remedies (Graha Shanti)</li>
+                    <li>Vastu consultations</li>
+                </ul>
+                <p>All services are provided based on traditional Vedic astrology principles.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>प्रदान गरिएका सेवाहरू</h2>
+                <p>हामी वैदिक ज्योतिष परामर्शहरू प्रदान गर्दछौं जसमा तलका कुराहरू समावेश छन्:</p>
+                <ul>
+                    <li>जन्म कुण्डली विश्लेषण (जन्म कुण्डली)</li>
+                    <li>विवाह संगतता (कुण्डली मिलन)</li>
+                    <li>मुहूर्त चयन (शुभ समय)</li>
+                    <li>ग्रह शान्ति (ग्रह शान्ति)</li>
+                    <li>वास्तु परामर्श</li>
+                </ul>
+                <p>सबै सेवाहरू पारम्परिक वैदिक ज्योतिष सिद्धान्तहरूको आधारमा प्रदान गरिन्छ।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">प्रदत्ताः सेवाः</h2>
+                <p class="sanskrit">वयं वैदिकज्योतिषसम्बद्धाः परामर्शाः प्रयच्छामः येषु निम्नलिखिताः समाविष्टाः सन्ति:</p>
+                <ul class="sanskrit">
+                    <li>जन्मकुण्डलीविश्लेषणम् (जन्मकुण्डली)</li>
+                    <li>विवाहानुकूलता (कुण्डलीमेलनम्)</li>
+                    <li>मुहूर्तचयनम् (शुभसमयः)</li>
+                    <li>ग्रहशान्तिः (ग्रहशान्तिः)</li>
+                    <li>वास्तुपरामर्शः</li>
+                </ul>
+                <p class="sanskrit">सर्वाः सेवाः पारम्परिकवैदिकज्योतिषसिद्धान्तानाम् आधारेण प्रदत्ताः भवन्ति।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Consultation Policy</h2>
+                <p>All consultations are by appointment only. We reserve the right to refuse service to anyone for any reason at any time.</p>
+                <p>Astrological predictions are based on planetary positions and their interpretations. We do not guarantee specific outcomes as free will and karma play significant roles in life events.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>परामर्श नीति</h2>
+                <p>सबै परामर्शहरू नियुक्तिको मात्र आधारमा हुन्छन्। हामीसँग कुनै पनि समयमा कुनै पनि कारणले कसैलाई सेवा प्रदान नगर्ने अधिकार छ।</p>
+                <p>ज्योतिषीय भविष्यवाणीहरू ग्रहहरूको स्थिति र तिनको व्याख्यामा आधारित छन्। हामी विशिष्ट परिणामहरूको ग्यारेन्टी दिदैनौं किनभने स्वतन्त्र इच्छा र कर्मले जीवनका घटनाहरूमा महत्त्वपूर्ण भूमिका खेल्छन्।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">परामर्शनीतिः</h2>
+                <p class="sanskrit">सर्वे परामर्शाः नियुक्तिमात्रेण भवन्ति। अस्माकं कस्यापि कारणात् कदापि कस्मैचित् सेवां न प्रदातुं अधिकारः अस्ति।</p>
+                <p class="sanskrit">ज्योतिषीयाः भविष्यवाण्यः ग्रहाणां स्थितिं तेषां व्याख्यां च आधृत्य भवन्ति। वयं विशिष्टान् परिणामान् ग्यारेन्टीत्वेन न दद्मः यतः स्वतन्त्रा इच्छा कर्म च जीवनघटनेषु प्रमुखां भूमिकां निर्वहतः।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Payment and Refunds</h2>
+                <p>Payment for services must be made in advance unless otherwise agreed. We accept cash, bank transfer, and digital payments.</p>
+                <p>Due to the nature of our services, we do not offer refunds once a consultation has begun. In case of cancellation, please notify us at least 24 hours in advance for a full refund.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>भुक्तानी र फिर्ता</h2>
+                <p>अन्यथा सहमति नभएसम्म सेवाको भुक्तानी अग्रिम रूपमा गर्नुपर्छ। हामी नगद, बैंक हस्तान्तरण, र डिजिटल भुक्तानी स्वीकार गर्दछौं।</p>
+                <p>हाम्रो सेवाको प्रकृतिको कारणले, परामर्श सुरु भएपछि हामी फिर्ता दिदैनौं। रद्द गर्ने अवस्थामा, पूर्ण फिर्ताको लागि कृपया हामीलाई कम्तिमा २४ घण्टा अग्रिम सूचना दिनुहोस्।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">भुक्तानी प्रतिदानं च</h2>
+                <p class="sanskrit">अन्यथा सहमतिः न भवेत् यावत् सेवानां भुक्तानिः पूर्वं कर्तव्या। वयं रोकडं, बैंकहस्तान्तरणं, डिजिटलभुक्तानीं च स्वीकुर्मः।</p>
+                <p class="sanskrit">अस्माकं सेवानां स्वभावात्, परामर्शे आरब्धे सति वयं प्रतिदानं न दद्मः। निरसनस्य स्थितौ, पूर्णप्रतिदानाय कृपया अस्मान् न्यूनातिन्यूनं २४ घण्टाभ्यः पूर्वं सूचयतु।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Confidentiality</h2>
+                <p>All client information and consultations are kept strictly confidential. We do not share personal details with third parties without explicit consent.</p>
+                <p>By using our services, you agree that Sri Ji Jyotish Sewa may use anonymized data for research and statistical purposes.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>गोपनीयता</h2>
+                <p>सबै ग्राहक जानकारी र परामर्शहरू कडा गोप्य राखिन्छन्। हामी स्पष्ट सहमति बिना तेस्रो पक्षलाई व्यक्तिगत विवरणहरू साट्दैनौं।</p>
+                <p>हाम्रो सेवा प्रयोग गरेर, तपाईंले स्वीकार गर्नुभयो कि श्री जी ज्योतिष सेवाले अनामिकृत डाटा अनुसन्धान र तथ्याङ्क उद्देश्यका लागि प्रयोग गर्न सक्छ।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">गोपनीयता</h2>
+                <p class="sanskrit">सर्वा ग्राहकसूचना परामर्शाः च सुदृढं गोपिताः भवन्ति। वयं स्पष्टसहमतिं विना तृतीयपक्षेभ्यः व्यक्तिगतविवरणानि न सहभजामहे।</p>
+                <p class="sanskrit">अस्माकं सेवाः उपयुज्य, भवान् स्वीकरोति यत् श्रीजीज्योतिषसेवा अनामीकृतडाटं अनुसन्धानतथ्याङ्कप्रयोजनार्थं उपयोक्तुं शक्नोति।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Limitation of Liability</h2>
+                <p>Astrology is a predictive science and our interpretations are based on traditional principles. We are not responsible for decisions made based on our consultations.</p>
+                <p>Sri Ji Jyotish Sewa shall not be liable for any direct, indirect, incidental, or consequential damages resulting from the use of our services.</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>दायित्व सीमा</h2>
+                <p>ज्योतिष भविष्यवाणी विज्ञान हो र हाम्रो व्याख्या पारम्परिक सिद्धान्तहरूमा आधारित छ। हामी हाम्रो परामर्शमा आधारित गरिएका निर्णयहरूको लागि जिम्मेवार छैनौं।</p>
+                <p>श्री जी ज्योतिष सेवा हाम्रो सेवाको प्रयोगबाट हुने कुनै पनि प्रत्यक्ष, अप्रत्यक्ष, आकस्मिक, वा परिणामी क्षतिको लागि जिम्मेवार हुने छैन।</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">दायित्वपरिसीमा</h2>
+                <p class="sanskrit">ज्योतिषः भविष्यवाणीविज्ञानं भवति अस्माकं व्याख्याः च पारम्परिकसिद्धान्तेषु आधृताः। वयं अस्माकं परामर्शेषु आधृताः निर्णयेषु उत्तरदायिनः न भवामः।</p>
+                <p class="sanskrit">श्रीजीज्योतिषसेवा अस्माकं सेवानां प्रयोगात् उत्पन्नानां कस्यापि प्रत्यक्षपरोक्षआकस्मिकपरिणामिक्षतीनां विषये उत्तरदायिनी न भविष्यति।</p>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <div class="section" data-lang="en">
+                <h2>Changes to Terms</h2>
+                <p>We reserve the right to modify these terms at any time. Your continued use of our services after any changes constitutes acceptance of the new terms.</p>
+                <p>Last updated: August 5, 2025</p>
+            </div>
+            
+            <div class="section" data-lang="ne" style="display:none">
+                <h2>नियममा परिवर्तन</h2>
+                <p>हामीसँग कुनै पनि समयमा यी नियमहरू परिवर्तन गर्ने अधिकार छ। कुनै पनि परिवर्तन पछि हाम्रो सेवा जारी राख्नु नयाँ नियमहरू स्वीकार गर्नु हो।</p>
+                <p>अन्तिम अपडेट: २०८२ साउन २०</p>
+            </div>
+            
+            <div class="section" data-lang="sa" style="display:none">
+                <h2 class="sanskrit">नियमपरिवर्तनम्</h2>
+                <p class="sanskrit">अस्माकं कदापि एतान् नियमान् परिवर्तयितुं अधिकारः अस्ति। परिवर्तनेषु अनन्तरं सेवानां प्रयोगः नवानां नियमानां स्वीकारं सूचयति।</p>
+                <p class="sanskrit">अन्तिमं सजीकृतम्: श्रावणः ५, २०८२</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="index.html" class="footer-link">Home</a>
+                <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                <a href="terms.html" class="footer-link">Terms of Service</a>
+                <a href="#contact" class="footer-link">Contact Us</a>
+            </div>
+            <div class="copyright">
+                © 2025 Sri Ji Jyotish Sewa. All rights reserved.<br>
+                Vedic Astrology Services by Sridhar Gaire, Kathmandu, Nepal
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            
+            // Update icon
+            themeToggle.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            
+            // Save preference
+            localStorage.setItem('theme', newTheme);
+        });
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        body.setAttribute('data-theme', savedTheme);
+        themeToggle.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        
+        // Language Toggle
+        const langButtons = document.querySelectorAll('.lang-btn');
+        
+        langButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Get selected language
+                const lang = button.getAttribute('data-lang');
+                
+                // Hide all language sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show sections for selected language
+                document.querySelectorAll(`.section[data-lang="${lang}"]`).forEach(section => {
+                    section.style.display = 'block';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

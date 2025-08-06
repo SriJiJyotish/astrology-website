@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navagraha - Hindu Astrology Solar System | SriJi Astrology</title>
+    <meta name="description" content="Interactive Navagraha (Nine Planets) visualization with detailed Hindu astrological information by Nepali astrologer Shridhar Gaire">
+    <style>
+        :root {
+            --primary: #ffcc00;
+            --secondary: #210d91;
+            --accent: #084b02;
+            --text: #ffffff;
+            --bg: #000000;
+        }
+        
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            background-color: var(--bg);
+            font-family: 'Poppins', 'Arial', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-family: 'Sanskrit Text', serif;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        /* Navigation */
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 204, 0, 0.2);
+            color: var(--primary);
+        }
+        
+        /* Three.js Container */
+        #three-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* Info Panel */
+        #info-panel {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+            z-index: 100;
+            max-width: 90%;
+        }
+        
+        #info-panel h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin: 0;
+            font-family: 'Sanskrit Text', serif;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+        }
+        
+        /* Controls */
+        #controls {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .control-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .control-btn:hover {
+            background-color: #0a6b03;
+            transform: scale(1.05);
+        }
+        
+        /* Planet Info */
+        .planet-info {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 350px;
+            display: none;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+            z-index: 200;
+            pointer-events: none;
+        }
+        
+        .planet-info h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 0 0 10px 0;
+            border-bottom: 1px solid var(--primary);
+            padding-bottom: 5px;
+            font-family: 'Sanskrit Text', serif;
+        }
+        
+        .planet-info h3 {
+            color: #ff9900;
+            font-size: 1rem;
+            margin: 10px 0 5px 0;
+            font-style: italic;
+        }
+        
+        .planet-info p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        /* Legend */
+        #legend {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 200px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        #legend h3 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        /* Page Navigation */
+        .page-nav {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 10px;
+            align-items: center;
+        }
+        
+        .page-btn {
+            padding: 8px 15px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .page-btn:hover {
+            background-color: #0a6b03;
+            transform: scale(1.05);
+        }
+        
+        .page-btn.active {
+            background-color: var(--primary);
+            color: #000;
+            font-weight: 600;
+        }
+        
+        /* Loading Screen */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .loading-text {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-top: 20px;
+            font-family: 'Sanskrit Text', serif;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 204, 0, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            #info-panel h1 {
+                font-size: 1.3rem;
+            }
+            
+            #legend {
+                max-width: 150px;
+                top: 120px;
+            }
+            
+            .page-nav {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sanskrit+Text&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading Navagraha Visualization...</div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+        <div class="logo">
+  <img src="https://sdmntprwestus3.oaiusercontent.com/files/00000000-1568-61fd-aaff-2f15cdea2954/raw?se=2025-08-02T16%3A02%3A31Z&sp=r&sv=2024-08-04&sr=b&scid=f2c88d42-fd6c-5ece-a096-bc512a5bd1ae&skoid=24a7dec3-38fc-4904-b888-8abe0855c442&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-08-02T11%3A51%3A47Z&ske=2025-08-03T11%3A51%3A47Z&sks=b&skv=2024-08-04&sig=oYbMPVWwxtOw9qQ0eIRHn1X2%2BJ7au3bTNj4WcgttN98%3D" alt="श्रीजी ज्योतिष Logo" width="40" height="40">
+  <div class="logo-text">Solar System</div>
+    </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about-sriji.html" class="nav-link">About</a>
+                <a href="Service1.html" class="nav-link">Services</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Three.js Container -->
+    <div id="three-container"></div>
+
+    <!-- Info Panel -->
+    <div id="info-panel">
+        <h1>नवग्रह (Navagraha) - Hindu Astrological Solar System</h1>
+    </div>
+
+    <!-- Legend -->
+    <div id="legend">
+        <h3>Planet Legend</h3>
+        <div class="legend-item"><div class="legend-color" style="background-color: #ffcc00;"></div>Surya (Sun)</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: #dddddd;"></div>Chandra (Moon)</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: #ff3300;"></div>Mangala (Mars)</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: #cccccc;"></div>Budha (Mercury)</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: #ffff99;"></div>Shukra (Venus)</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: #3399ff;"></div>Prithvi (Earth)</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: #ff9966;"></div>Brihaspati (Jupiter)</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: #99ccff;"></div>Shani (Saturn)</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: #666699;"></div>Rahu (North Node)</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: #996666;"></div>Ketu (South Node)</div>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls">
+        <button id="toggleRotation" class="control-btn">
+            <span class="icon">⏸️</span> Pause Rotation
+        </button>
+        <button id="toggleOrbits" class="control-btn">
+            <span class="icon">🔄</span> Hide Orbits
+        </button>
+        <button id="toggleLegend" class="control-btn">
+            <span class="icon">👁️</span> Hide Legend
+        </button>
+        <button id="resetView" class="control-btn">
+            <span class="icon">🔍</span> Reset View
+        </button>
+        <button id="zoomToSun" class="control-btn">
+            <span class="icon">☀️</span> Zoom to Surya
+        </button>
+    </div>
+
+    <!-- Planet Info -->
+    <div id="planet-info" class="planet-info">
+        <h2 id="planet-name"></h2>
+        <h3 id="planet-deity"></h3>
+        <div id="planet-details"></div>
+    </div>
+
+    <!-- Page Navigation -->
+    <div class="page-nav">
+        <a href="Service1.html" class="page-btn active">Page 01</a>
+        <a href="Service2.html" class="page-btn">Page 02</a>
+    </div>
+
+    <!-- Three.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Lensflare.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    
+    <script>
+        // Initialize Three.js scene
+        let scene, camera, renderer, controls;
+        let sun, planets = [], orbits = [];
+        let rotating = true, orbitsVisible = true, legendVisible = true;
+        
+        // Wait for everything to load
+        window.addEventListener('load', init);
+        
+        function init() {
+            // Setup scene
+            scene = new THREE.Scene();
+            
+            // Setup camera
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 20, 45);
+            
+            // Setup renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.getElementById('three-container').appendChild(renderer.domElement);
+            
+            // Setup controls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.minDistance = 30;
+            controls.maxDistance = 100;
+            controls.maxPolarAngle = Math.PI * 0.6;
+            controls.minPolarAngle = Math.PI * 0.3;
+            controls.target.set(0, 0, 0);
+            controls.update();
+            
+            // Add lighting
+            const ambientLight = new THREE.AmbientLight(0x333333);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(5, 3, 5);
+            scene.add(directionalLight);
+            
+            // Add stars background
+            createStars();
+            
+            // Create Sun with lens flare
+            createSun();
+            
+            // Create planets
+            createPlanets();
+            
+            // Create Earth with Moon
+            createEarth();
+            
+            // Add Saturn's rings
+            addSaturnRings();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Hide loading screen
+            setTimeout(() => {
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loading').style.display = 'none';
+                }, 500);
+            }, 1500);
+            
+            // Start animation loop
+            animate();
+        }
+        
+        function createStars() {
+            const starsGeometry = new THREE.BufferGeometry();
+            const starsMaterial = new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 0.1,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const starsVertices = [];
+            for (let i = 0; i < 5000; i++) {
+                const x = (Math.random() - 0.5) * 2000;
+                const y = (Math.random() - 0.5) * 2000;
+                const z = (Math.random() - 0.5) * 2000;
+                starsVertices.push(x, y, z);
+            }
+            
+            starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starsVertices, 3));
+            const stars = new THREE.Points(starsGeometry, starsMaterial);
+            scene.add(stars);
+        }
+        
+        function createSun() {
+            const sunGeometry = new THREE.SphereGeometry(2, 64, 64);
+            const sunMaterial = new THREE.MeshBasicMaterial({
+                color: 0xffcc00,
+                emissive: 0xffcc00,
+                emissiveIntensity: 1
+            });
+            
+            sun = new THREE.Mesh(sunGeometry, sunMaterial);
+            sun.name = "Surya (सूर्य)";
+            sun.userData = {
+                info: "The Sun - King of planets. Represents soul, authority, father, and vitality in Hindu astrology. Governs Leo zodiac. The Sun is considered the most significant celestial body in Hindu astrology, representing the Atma (soul) and one's essential nature.",
+                deity: "Deity: Surya Dev"
+            };
+            scene.add(sun);
+            
+            // Add lens flare
+            const textureLoader = new THREE.TextureLoader();
+            const textureFlare0 = textureLoader.load('https://threejs.org/examples/textures/lensflare/lensflare0.png');
+            const textureFlare3 = textureLoader.load('https://threejs.org/examples/textures/lensflare/lensflare3.png');
+            
+            const lensflare = new THREE.Lensflare();
+            lensflare.addElement(new THREE.LensflareElement(textureFlare0, 700, 0, sun.color));
+            lensflare.addElement(new THREE.LensflareElement(textureFlare3, 60, 0.6, sun.color));
+            lensflare.addElement(new THREE.LensflareElement(textureFlare3, 70, 0.7, sun.color));
+            lensflare.addElement(new THREE.LensflareElement(textureFlare3, 120, 0.9, sun.color));
+            lensflare.addElement(new THREE.LensflareElement(textureFlare3, 70, 1.0, sun.color));
+            sun.add(lensflare);
+        }
+        
+        function createPlanets() {
+            const planetData = [
+                { 
+                    name: "Chandra (चन्द्र)", 
+                    color: 0xdddddd, 
+                    size: 0.5, 
+                    distance: 5, 
+                    speed: 0.03, 
+                    inclination: 0.089,
+                    deity: "Deity: Chandra Dev",
+                    info: "The Moon - Represents mind, emotions, and mother in Hindu astrology. Governs Cancer zodiac. Moves quickly through zodiac signs (2.5 days per sign). Important for mental peace and emotional stability. In Vedic astrology, the Moon represents the mind (Manas) and is crucial for emotional and mental health."
+                },
+                { 
+                    name: "Mangala (मंगल)", 
+                    color: 0xff3300, 
+                    size: 0.6, 
+                    distance: 8, 
+                    speed: 0.015, 
+                    inclination: 0.032,
+                    deity: "Deity: Mangal Dev",
+                    info: "Mars - Represents energy, courage, and siblings. Governs Aries and Scorpio. Known as the 'angry planet', but also provides vitality and protection. Mars symbolizes physical energy, courage, and ability to take action. In Vedic tradition, it's associated with the Kshatriya (warrior) class."
+                },
+                { 
+                    name: "Budha (बुध)", 
+                    color: 0xcccccc, 
+                    size: 0.5, 
+                    distance: 11, 
+                    speed: 0.04, 
+                    inclination: 0.034,
+                    deity: "Deity: Budha Dev",
+                    info: "Mercury - Represents communication, intelligence, and commerce. Governs Gemini and Virgo. A fast-moving planet that influences speech, writing, and analytical abilities. Mercury represents intellect, communication, and business acumen. It's considered a neutral planet that takes on the qualities of planets it's conjunct with."
+                },
+                { 
+                    name: "Shukra (शुक्र)", 
+                    color: 0xffff99, 
+                    size: 0.7, 
+                    distance: 14, 
+                    speed: 0.016, 
+                    inclination: 0.011,
+                    deity: "Deity: Shukra Dev",
+                    info: "Venus - Represents love, beauty, arts, and marriage. Governs Taurus and Libra. Brings comfort, pleasure, and artistic talent. Venus represents love, relationships, and material comforts. In Vedic astrology, Venus is considered the guru (teacher) of the asuras (demons)."
+                },
+                { 
+                    name: "Brihaspati (बृहस्पति)", 
+                    color: 0xff9966, 
+                    size: 1.2, 
+                    distance: 18, 
+                    speed: 0.0028, 
+                    inclination: 0.022,
+                    deity: "Deity: Brihaspati Dev",
+                    info: "Jupiter - Represents wisdom, prosperity, guru, and children. Governs Sagittarius and Pisces. The most beneficial planet, bringing growth and opportunities. Jupiter represents wisdom, spirituality, and expansion. It's considered the guru of the devas (gods) and is the most benefic planet in Vedic astrology."
+                },
+                { 
+                    name: "Shani (शनि)", 
+                    color: 0x99ccff, 
+                    size: 1.0, 
+                    distance: 22, 
+                    speed: 0.0012, 
+                    inclination: 0.043,
+                    deity: "Deity: Shani Dev",
+                    info: "Saturn - Represents discipline, karma, delays, and longevity. Governs Capricorn and Aquarius. Teaches patience through challenges and rewards hard work. Saturn represents discipline, hard work, and life lessons. It's considered a strict teacher that brings long-term results through patience."
+                },
+                { 
+                    name: "Rahu (राहु)", 
+                    color: 0x666699, 
+                    size: 0.4, 
+                    distance: 26, 
+                    speed: -0.0015, 
+                    inclination: 0.062,
+                    deity: "Shadow Planet",
+                    info: "North Lunar Node - A shadow planet representing attachments, foreign things, and sudden gains/losses. Governs unconventional paths and material desires. Rahu represents worldly desires, materialism, and unconventional paths. It's associated with the head of the demon that was cut by Lord Vishnu's Sudarshan Chakra."
+                },
+                { 
+                    name: "Ketu (केतु)", 
+                    color: 0x996666, 
+                    size: 0.4, 
+                    distance: 30, 
+                    speed: -0.0015, 
+                    inclination: 0.062,
+                    deity: "Shadow Planet",
+                    info: "South Lunar Node - A shadow planet representing spirituality, liberation, and past life karma. Brings sudden events and spiritual insights. Ketu represents spirituality, liberation, and past life karma. It's associated with the body of the demon that was cut by Lord Vishnu's Sudarshan Chakra."
+                }
+            ];
+            
+            planetData.forEach(planet => {
+                // Create planet
+                const geometry = new THREE.SphereGeometry(planet.size, 32, 32);
+                const material = new THREE.MeshPhongMaterial({ 
+                    color: planet.color,
+                    shininess: 30,
+                    specular: 0x111111
+                });
+                const planetMesh = new THREE.Mesh(geometry, material);
+                planetMesh.name = planet.name;
+                planetMesh.userData = {
+                    info: planet.info,
+                    deity: planet.deity,
+                    speed: planet.speed,
+                    distance: planet.distance,
+                    inclination: planet.inclination
+                };
+                
+                // Create orbit
+                const orbitGeometry = new THREE.BufferGeometry();
+                const orbitPoints = [];
+                for (let i = 0; i <= 128; i++) {
+                    const theta = (i / 128) * Math.PI * 2;
+                    orbitPoints.push(new THREE.Vector3(
+                        planet.distance * Math.cos(theta),
+                        planet.distance * Math.sin(theta) * Math.sin(planet.inclination),
+                        planet.distance * Math.sin(theta) * Math.cos(planet.inclination)
+                    ));
+                }
+                orbitGeometry.setFromPoints(orbitPoints);
+                const orbitMaterial = new THREE.LineBasicMaterial({ 
+                    color: 0x333344, 
+                    transparent: true, 
+                    opacity: 0.3
+                });
+                const orbit = new THREE.Line(orbitGeometry, orbitMaterial);
+                scene.add(orbit);
+                orbits.push(orbit);
+                
+                // Set initial position
+                const angle = Math.random() * Math.PI * 2;
+                planetMesh.position.x = planet.distance * Math.cos(angle);
+                planetMesh.position.y = planet.distance * Math.sin(angle) * Math.sin(planet.inclination);
+                planetMesh.position.z = planet.distance * Math.sin(angle) * Math.cos(planet.inclination);
+                
+                scene.add(planetMesh);
+                planets.push(planetMesh);
+            });
+        }
+        
+        function createEarth() {
+            // Earth
+            const earthGeometry = new THREE.SphereGeometry(0.8, 32, 32);
+            const earthMaterial = new THREE.MeshPhongMaterial({
+                color: 0x3399ff,
+                specular: 0x333333,
+                shininess: 5
+            });
+            const earth = new THREE.Mesh(earthGeometry, earthMaterial);
+            earth.name = "Prithvi (पृथ्वी)";
+            earth.userData = {
+                info: "Earth - Our world (not counted among Navagraha but shown for reference). In Hindu cosmology, Earth is considered as Bhuloka, where souls engage in the process of karma and spiritual evolution.",
+                deity: "Deity: Bhudevi",
+                speed: 0.01,
+                distance: 16,
+                inclination: 0.017
+            };
+            
+            // Moon
+            const moonGeometry = new THREE.SphereGeometry(0.2, 16, 16);
+            const moonMaterial = new THREE.MeshPhongMaterial({ color: 0xaaaaaa });
+            const moon = new THREE.Mesh(moonGeometry, moonMaterial);
+            moon.name = "Earth's Moon";
+            earth.add(moon);
+            moon.position.set(1.5, 0, 0);
+            
+            // Earth's orbit
+            const earthOrbitGeometry = new THREE.BufferGeometry();
+            const earthOrbitPoints = [];
+            for (let i = 0; i <= 128; i++) {
+                const theta = (i / 128) * Math.PI * 2;
+                earthOrbitPoints.push(new THREE.Vector3(
+                    16 * Math.cos(theta),
+                    16 * Math.sin(theta) * Math.sin(0.017),
+                    16 * Math.sin(theta) * Math.cos(0.017)
+                ));
+            }
+            earthOrbitGeometry.setFromPoints(earthOrbitPoints);
+            const earthOrbit = new THREE.Line(earthOrbitGeometry, new THREE.LineBasicMaterial({ 
+                color: 0x333344, 
+                transparent: true, 
+                opacity: 0.3 
+            }));
+            scene.add(earthOrbit);
+            orbits.push(earthOrbit);
+            
+            // Initial position
+            const earthAngle = Math.random() * Math.PI * 2;
+            earth.position.x = 16 * Math.cos(earthAngle);
+            earth.position.y = 16 * Math.sin(earthAngle) * Math.sin(0.017);
+            earth.position.z = 16 * Math.sin(earthAngle) * Math.cos(0.017);
+            scene.add(earth);
+            planets.push(earth);
+        }
+        
+        function addSaturnRings() {
+            const saturnRingGeometry = new THREE.RingGeometry(1.2, 2, 32);
+            const saturnRingMaterial = new THREE.MeshPhongMaterial({
+                color: 0xccaa88,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.7
+            });
+            const saturnRing = new THREE.Mesh(saturnRingGeometry, saturnRingMaterial);
+            saturnRing.rotation.x = Math.PI / 2;
+            
+            // Find Saturn and add rings
+            planets.forEach(planet => {
+                if (planet.name.includes("Shani")) {
+                    planet.add(saturnRing.clone());
+                }
+            });
+        }
+        
+        function setupEventListeners() {
+            // Window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+            
+            // Planet click info
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+            const planetInfo = document.getElementById('planet-info');
+            const planetName = document.getElementById('planet-name');
+            const planetDeity = document.getElementById('planet-deity');
+            const planetDetails = document.getElementById('planet-details');
+            
+            window.addEventListener('click', (event) => {
+                mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+                mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+                
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects(planets);
+                
+                if (intersects.length > 0) {
+                    const planet = intersects[0].object;
+                    planetName.textContent = planet.name;
+                    planetDeity.textContent = planet.userData.deity || "";
+                    planetDetails.textContent = planet.userData.info;
+                    
+                    // Position info box near cursor
+                    planetInfo.style.display = 'block';
+                    planetInfo.style.left = `${event.clientX + 20}px`;
+                    planetInfo.style.top = `${event.clientY + 20}px`;
+                    
+                    // Auto-hide after 10 seconds
+                    setTimeout(() => {
+                        planetInfo.style.display = 'none';
+                    }, 10000);
+                }
+            });
+            
+            // Close info when clicking elsewhere
+            window.addEventListener('mousedown', (event) => {
+                if (!event.target.closest('#planet-info') && planetInfo.style.display === 'block') {
+                    planetInfo.style.display = 'none';
+                }
+            });
+            
+            // Control buttons
+            document.getElementById('toggleRotation').addEventListener('click', () => {
+                rotating = !rotating;
+                document.getElementById('toggleRotation').innerHTML = 
+                    `<span class="icon">${rotating ? '⏸️' : '▶️'}</span> ${rotating ? 'Pause' : 'Resume'} Rotation`;
+            });
+            
+            document.getElementById('toggleOrbits').addEventListener('click', () => {
+                orbitsVisible = !orbitsVisible;
+                orbits.forEach(orbit => orbit.visible = orbitsVisible);
+                document.getElementById('toggleOrbits').innerHTML = 
+                    `<span class="icon">${orbitsVisible ? '👁️' : '👁️‍🗨️'}</span> ${orbitsVisible ? 'Hide' : 'Show'} Orbits`;
+            });
+            
+            document.getElementById('toggleLegend').addEventListener('click', () => {
+                legendVisible = !legendVisible;
+                document.getElementById('legend').style.display = legendVisible ? 'block' : 'none';
+                document.getElementById('toggleLegend').innerHTML = 
+                    `<span class="icon">${legendVisible ? '👁️' : '👁️‍🗨️'}</span> ${legendVisible ? 'Hide' : 'Show'} Legend`;
+            });
+            
+            document.getElementById('resetView').addEventListener('click', () => {
+                gsap.to(camera.position, {
+                    x: 0,
+                    y: 20,
+                    z: 45,
+                    duration: 1.5,
+                    onUpdate: () => controls.update()
+                });
+            });
+            
+            document.getElementById('zoomToSun').addEventListener('click', () => {
+                gsap.to(camera.position, {
+                    x: 0,
+                    y: 0,
+                    z: 10,
+                    duration: 1.5,
+                    onUpdate: () => controls.update()
+                });
+            });
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const elapsedTime = performance.now() / 1000; // seconds
+            
+            if (rotating) {
+                // Animate planets
+                planets.forEach(planet => {
+                    if (planet.userData.speed) {
+                        const angle = elapsedTime * planet.userData.speed;
+                        const distance = planet.userData.distance;
+                        const inclination = planet.userData.inclination || 0;
+                        
+                        planet.position.x = distance * Math.cos(angle);
+                        planet.position.y = distance * Math.sin(angle) * Math.sin(inclination);
+                        planet.position.z = distance * Math.sin(angle) * Math.cos(inclination);
+                    }
+                    
+                    // Animate Earth's moon
+                    if (planet.name === "Prithvi (पृथ्वी)") {
+                        const moon = planet.children[0];
+                        if (moon) {
+                            const moonAngle = elapsedTime * 0.1;
+                            moon.position.x = 1.5 * Math.cos(moonAngle);
+                            moon.position.z = 1.5 * Math.sin(moonAngle);
+                        }
+                    }
+                });
+                
+                // Rotate sun slowly
+                sun.rotation.y += 0.002;
+            }
+            
+            controls.update();
+            renderer.render(scene, camera);
+        }
+    </script>
+</body>
+</html>

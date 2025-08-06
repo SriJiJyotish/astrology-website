@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<!-- AOS Animation -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sri Ji Jyotish | Trusted Nepalese Vedic Astrology</title>
+  <meta name="description" content="Sri Ji Jyotish offers authentic Hindu astrology services in Nepal including 
+  Kundali Matching, 
+  Muhurat Selection, and more. Experienced astrologer Sridhar Gaire." />
+  <meta name="keywords" content="Nepal Astrology, Hindu Astrology Nepal, Vedic Astrology, Sri Ji Jyotish, Kundali, 
+  Janma Patri, Muhurat, Graha Shanti" />
+  <meta name="author" content="Sri Ji Jyotish" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;600&display=swap" 
+  rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Three.js for 3D animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.0/dist/vanilla-tilt.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body data-theme="light">
+
+  <!-- Three.js Background Animation -->
+  <div id="threejs-bg"></div>
+
+  <!-- Floating Astrology Symbols -->
+  <div class="floating-symbols" id="floatingSymbols"></div>
+
+  <header>
+    <h1>Sri Ji Jyotish Sewa</h1>
+    <p>Trusted Nepalese Vedic Astrology & Hindu Spiritual Guidance</p>
+  </header>
+  <nav>
+    <button id="aboutSriJiBtn" aria-label="About Sri Ji">
+      <i class="fas fa-user-astronaut"></i> About Sri Ji
+    </button>
+    <a href="#profile"><i class="fas fa-user-circle"></i> Profile</a>
+    <a href="#about"><i class="fas fa-info-circle"></i> About Us</a>
+    <a href="#services"><i class="fas fa-star-and-crescent"></i> Services</a>
+    <a href="#extra"><i class="fas fa-magic"></i> Extra Services</a>
+    <a href="#map"><i class="fas fa-map-marker-alt"></i> Find Us</a>
+    <a href="#contact"><i class="fas fa-phone-alt"></i> Contact</a>
+  </nav>
+  <main>
+        <section id="profile" data-aos="fade-up">
+      <h2>Our Astrologer Profile</h2>
+      <div class="profile-container transform-3d">
+        <div class="profile-photo-container">
+<img id="astrologer-photo" src="MAIN.jpg" 
+        alt="Sridhar Gaire" class="profile-photo">
+        </div>      
+        <div class="profile-info">
+          <h3>Sridhar Gaire</h3>
+    
+
+  <div class="toolbar">
+    <button class="theme-btn" onclick="toggleTheme()">
+      <i class="fas fa-moon"></i> Toggle Dark/Light Mode
+    </button>
+    <button class="save-btn" onclick="savePage()">
+      <i class="fas fa-save"></i> Save Changes
+    </button>
+  </div></section></main>
+<main>
+   <!-- About Us Section -->
+<section id="about" class="about-section" data-aos="fade-up">
+  <div class="container">
+    <!-- Nepali Version -->
+    <article class="about-content" lang="ne">
+      <header class="section-header">
+        <h2 class="section-title">हाम्रो बारेमा</h2>
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-icon">☸</span>
+          <span class="divider-line"></span>
+        </div>
+      </header>
+      <div class="transform-3d content-card">
+        <p class="sacred-text">
+          <span class="initial-drop">श्री</span> श्री जी ज्योतिष सेवाले दशकौंदेखि वैदिक ज्योतिष, वास्तु शास्त्र र पौराणिक कर्मकाण्डको क्षेत्रमा 
+          विशेषज्ञताको साथ सेवा प्रदान गर्दै आएको छ। ज्योतिषाचार्य श्रीधर गैरे, जसले बाल्यकालदेखि नै वैदिक विद्याको गहन अध्ययन गर्दै आउनुभएको 
+          छ, 
+          अहिले सम्म सयौं व्यक्ति, परिवार र संस्थाहरूलाई आकाशीय गणनाको आधारमा सटीक मार्गदर्शन प्रदान गरिसकेका छन्।
+        </p>
+        <p class="sacred-text">
+          ग्रह-नक्षत्रको गतिविधि, जन्मकुण्डली विश्लेषण, वास्तु दोष निवारण, र विभिन्न ज्योतिषीय उपायहरू मार्फत तपाईंले आफ्नो व्यक्तिगत, पारिवारिक 
+          र व्यावसायिक जीवनमा आएका समस्याहरूको स्थायी समाधान प्राप्त गर्न सक्नुहुनेछ। हामी प्रामाणिकता, गोपनीयता र नैतिकताको साथ सेवा प्रदान 
+          गर्ने हाम्रो प्रतिबद्धता कायम राखेका छौं।
+        </p>
+      </div>
+    </article>
+
+    <!-- English Version -->
+    <article class="about-content" lang="en">
+      <header class="section-header">
+        <h2 class="section-title">About Us</h2>
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-icon">☸</span>
+          <span class="divider-line"></span>
+        </div>
+      </header>
+      <div class="transform-3d content-card">
+        <p class="sacred-text">
+          <span class="initial-drop">Shree</span> Shree Jyotish Sewa has been providing expert services in Vedic 
+          astrology, Vastu Shastra, and ancient rituals for decades. Jyotishacharya Shreedhar Gaire, who has been 
+          deeply studying Vedic sciences since childhood, has guided hundreds of individuals, families, and 
+          organizations with precise astrological calculations and celestial interpretations.
+        </p>
+        <p class="sacred-text">
+          Through planetary movement analysis, birth chart interpretation, Vastu defect rectification, and various 
+          astrological remedies, you can find permanent solutions to problems in your personal, familial, and 
+          professional life. We maintain our commitment to providing services with authenticity, confidentiality, 
+          and ethical practice.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+    <section id="services" data-aos="fade-up">
+      <h2>हाम्रो ज्योतिष सेवा</h2>
+      <div class="service-grid">
+        <div class="service-card transform-3d">
+          <i class="fas fa-heart"></i>
+          <h3>कुंडली मिलान</h3>
+          <p>संगतिपूर्ण सम्बन्धका लागि कुंडली मिलान</p>
+        </div>
+        <div class="service-card transform-3d">
+          <i class="fas fa-chart-line"></i>
+          <h3>जन्म पत्रिका</h3>
+          <p>जन्म पत्रिका (जन्म चार्ट) विश्लेषण</p>
+        </div>
+        <div class="service-card transform-3d">
+          <i class="fas fa-clock"></i>
+          <h3>मुहूर्त चयन</h3>
+          <p>मुहूर्त (शुभ समय) चयन</p>
+        </div>
+        <div class="service-card transform-3d">
+          <i class="fas fa-praying-hands"></i>
+          <h3>ग्रह शान्ति</h3>
+          <p>ग्रह शान्ति पूजा (ग्रहका शान्तिका लागि अनुष्ठानहरू)</p>
+        </div>
+        <div class="service-card transform-3d">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h3>माङ्गलिक दोष</h3>
+          <p>माङ्गलिक दोष पहिचान र उपाय</p>
+        </div>
+        <div class="service-card transform-3d">
+          <i class="fas fa-gem"></i>
+          <h3>विवाह सल्लाह</h3>
+          <p>वेदिक ज्योतिषमा आधारित विवाह र करियर सल्लाह</p>
+        </div>
+      </div>
+      <div style="text-align: center;">
+        <a href="#contact" class="cta-button transform-3d">Book Your Consultation</a>
+      </div>
+    </section>
+    <section id="map" data-aos="fade-up">
+      <h2>Our Location</h2>
+      <p>Find us at Gurumarg, near the spiritual hub of Nepal, Kathmandu. Experience authentic Vedic astrology 
+        guidance in person.</p>
+      <div id="mapid" class="map-container transform-3d" aria-label="Map showing location of Sri Ji Jyotish">
+
+      </div>
+    </section>
+    
+
+<section id="extra" data-aos="fade-up">
+  <h2 style="text-align: center; margin-bottom: 2rem; font-family: sans-serif;">Extra Services</h2>
+  <div class="service-grid" style="
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding: 0 2rem;
+  ">
+
+    <a href="Service1.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: #333;
+    ">
+      <i class="fas fa-moon" style="font-size: 2rem; margin-bottom: 1rem; color: #6c63ff;"></i>
+      <h3>नवग्रह (Navagraha)</h3>
+      <p>"Describing through solar system"</p>
+    </a>
+
+    <a href="Service2.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: #333;
+    ">
+      <i class="fas fa-home" style="font-size: 2rem; margin-bottom: 1rem; color: #ffa534;"></i>
+      <h3>Vastu Consultation</h3>
+      <p>Harmonize your living space with ancient Vastu principles</p>
+    </a>
+
+    <a href="Service3.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: #333;
+    ">
+      <i class="fas fa-gem" style="font-size: 2rem; margin-bottom: 1rem; color: #e91e63;"></i>
+      <h3>Gemstone Recommendation</h3>
+      <p>Personalized gemstone suggestions for planetary balance</p>
+    </a>
+
+    <a href="Service4.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: #333;
+    ">
+      <i class="fas fa-pray" style="font-size: 2rem; margin-bottom: 1rem; color: #4caf50;"></i>
+      <h3>Remedial Poojas</h3>
+      <p>Customized rituals to mitigate planetary afflictions</p>
+    </a>
+
+    <a href="Service5.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: #333;
+    ">
+      <i class="fas fa-baby" style="font-size: 2rem; margin-bottom: 1rem; color: #ff69b4;"></i>
+      <h3>Baby Name Selection</h3>
+      <p>Astrologically auspicious names for your newborn</p>
+    </a>
+
+    <a href="Service6.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: #333;
+    ">
+      <i class="fas fa-briefcase" style="font-size: 2rem; margin-bottom: 1rem; color: #2196f3;"></i>
+      <h3>Career Guidance</h3>
+      <p>Astrological insights for career growth and opportunities</p>
+    </a>
+
+    <a href="Service7.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: #333;
+    ">
+      <i class="fas fa-heartbeat" style="font-size: 2rem; margin-bottom: 1rem; color: #f44336;"></i>
+      <h3>Health Predictions</h3>
+      <p>Astrological analysis of potential health concerns</p>
+    </a>
+
+    <a href="Service8.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: #333;
+    ">
+      <i class="fas fa-graduation-cap" style="font-size: 2rem; margin-bottom: 1rem; color: #3f51b5;"></i>
+      <h3>Education Guidance</h3>
+      <p>Best educational paths based on planetary positions</p>
+    </a>
+
+    <a href="Service9.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: #333;
+    ">
+      <i class="fas fa-hand-holding-usd" style="font-size: 2rem; margin-bottom: 1rem; color: #009688;"></i>
+      <h3>Financial Forecast</h3>
+      <p>Astrological insights for wealth and financial planning</p>
+    </a>
+
+    <a href="Service10.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+      color: #333;
+    ">
+      <i class="fas fa-globe-asia" style="font-size: 2rem; margin-bottom: 1rem; color: #795548;"></i>
+      <h3>Travel Guidance</h3>
+      <p>Auspicious times and directions for travel</p>
+    </a>
+     <a href="Service11.html" class="service-card transform-3d" style="
+  background: #f9f9f9;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  text-decoration: none;
+  color: #333;
+">
+  <i class="fas fa-fire" style="font-size: 2rem; margin-bottom: 1rem; color: #e63946;"></i>
+  <h3>Mangal Dosha Analysis</h3>
+  <p>Comprehensive analysis and remedies for Mars afflictions in your birth chart</p>
+</a>
+
+<a href="Service12.html" class="service-card transform-3d" style="
+      background: #f9f9f9;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      color: #333;
+      position: relative;
+      overflow: hidden;
+    ">
+      <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #210d91, #ffcc00);
+      "></div>
+      <i class="fas fa-calendar-alt" style="font-size: 2rem; margin-bottom: 1rem; color: #457b9d;"></i>
+      <h3 style="margin: 0.5rem 0; color: #210d91;">Yearly Horoscope</h3>
+      <p style="margin: 0; color: #555;">Detailed annual predictions with Nepali calendar integration</p>
+      <div style="
+        margin-top: 1rem;
+        font-size: 0.8rem;
+        color: #ffcc00;
+        font-weight: bold;
+      ">
+        <span style="background: #210d91; padding: 0.2rem 0.5rem; border-radius: 4px;">New Feature</span>
+      </div>
+    </a>
+</section>
+
+
+    <section id="contact" data-aos="fade-up">
+      <h2>Contact Us</h2>
+      <div class="service-grid">
+        <div class="service-card transform-3d">
+          <i class="fas fa-phone-alt"></i>
+          <h3>Phone</h3>
+          <p><a href="tel:+9779846820517">+977-9846820517</a> <br><a href="tel:+9779819497437">+977-9819497437</a>
+</p>        
+        </div>
+  <div class="service-card card-3d">
+          <i class="fas fa-envelope"></i>
+          <h3>Email</h3>
+          <p><a href="mailto:astrologer.sri23@gmail.com">astrologer.sri23@gmail.com</a></p>
+        </div>
+        <div class="service-card card-3d">
+          <i class="fas fa-clock"></i>
+          <h3>Opening Hours</h3>
+          <p>Sunday to Saturday<br>6:00 AM to 6:00 PM</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer>
+  <div class="social-links">
+    <a href="https://www.facebook.com/share/16f11X3ijS/" 
+       target="_blank" 
+       aria-label="Facebook" 
+       class="facebook-circle">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+
+    <a href="https://www.instagram.com/astro__sri?igsh=d2Vtb2gxZHg4eGIw"
+       target="_blank" 
+       aria-label="Instagram"
+       class="instagram-circle">
+      <i class="fab fa-instagram"></i>
+    </a>
+
+    <a href="https://youtube.com/@sridhar_gaire?si=Ifj4qBLyOkeoX2tM"
+       target="_blank" 
+       aria-label="YouTube"
+       class="youtube-circle">
+      <i class="fab fa-youtube"></i>
+    </a>
+
+    <a href="https://wa.me/message/BDFHXDKPLLYRL1"
+       target="_blank" 
+       aria-label="WhatsApp"
+       class="whatsapp-circle">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="https://www.tiktok.com/@astrosri?_t=ZS-8xQKgNmPnMY&_r=1"
+       target="_blank" 
+       aria-label="TikTok"
+       class="tiktok-circle">
+      <i class="fab fa-tiktok"></i>
+    </a>
+  </div>
+
+  <p>© 2025 <strong>Sri Ji Jyotish</strong>. All Rights Reserved. Trusted Nepalese Hindu Astrology.</p>
+  <small>Design with <i class="fas fa-heart" style="color: #ff5252;"></i> by Sri Ji Jyotish Team</small>
+</footer>
+
+
+  <!-- Leaflet JS for map -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- AOS Animation Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <!-- Font Awesome -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+  <script src="script.js"></script>
+  <script>
+  AOS.init();
+</script>
+</body>
+</html>
+
